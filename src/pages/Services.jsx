@@ -3,42 +3,12 @@ import { Link } from 'react-router-dom';
 import { Activity, Zap, Stethoscope, Globe, Shield, Pill, Heart, CheckCircle, ArrowRight } from 'lucide-react';
 
 const services = [
-  {
-    id: 'emergency', icon: <Activity size={32} />, title: 'Emergency Medical Support',
-    desc: 'Rapid-response emergency medical care for high-risk operational environments. Our teams are trained to stabilize, treat, and manage critical patients in austere settings.',
-    features: ['Advanced Cardiac Life Support (ACLS)', 'Trauma Stabilization & TCCC', 'Mass Casualty Incident Management', 'Critical Care Transport', 'Emergency Triage & Field Medicine', 'Rapid Deployment Response Teams'],
-    img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80'
-  },
-  {
-    id: 'surgical', icon: <Zap size={32} />, title: 'Surgical & Trauma Support',
-    desc: 'Complete operative capabilities from forward operating bases to established facilities. Damage-control surgery to elective procedures.',
-    features: ['Damage Control Surgery', 'General & Orthopedic Surgery', 'Vascular & Thoracic Capabilities', 'ICU & Post-Operative Care', 'Anesthesia Services', 'Surgical Team Deployment'],
-    img: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&q=80'
-  },
-  {
-    id: 'dental', icon: <Stethoscope size={32} />, title: 'Dental & Oral Surgery',
-    desc: 'Founded by a Doctor of Dental Surgery, E-Medical Support excels in emergency dental care and oral surgery services in any operational setting.',
-    features: ['Emergency Extraction & Pain Management', 'Oral & Maxillofacial Surgery', 'Dental Trauma Care', 'Infection Management', 'Dental Radiology & Diagnostics', 'Deployable Dental Clinics'],
-    img: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80'
-  },
-  {
-    id: 'expeditionary', icon: <Globe size={32} />, title: 'Expeditionary & Austere Medicine',
-    desc: 'Mobile medical units, forward operating support, and austere environment medicine – maintaining clinical standards regardless of environment.',
-    features: ['Mobile Medical Units (MMU)', 'Forward Operating Base Medical Support', 'Environmental Medicine', 'Point-of-Care Diagnostics', 'Telemedicine Integration', 'Austere Surgical Capability'],
-    img: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80'
-  },
-  {
-    id: 'diplomatic', icon: <Shield size={32} />, title: 'Diplomatic Mission Medical Support',
-    desc: 'Comprehensive healthcare for embassies, consulates, and U.S. government personnel worldwide. Discreet, professional, and reliable.',
-    features: ['Embassy & Consulate Medical Support', 'Government Personnel Healthcare', 'Medical Evacuation Planning', 'Health Surveillance Programs', 'Discretion & Confidentiality Protocols', 'Rapid Response for Mission Personnel'],
-    img: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?w=600&q=80'
-  },
-  {
-    id: 'occupational', icon: <Heart size={32} />, title: 'Occupational & Employee Health',
-    desc: 'Keeping your workforce healthy, fit, and mission-ready. Preventive care, wellness initiatives, and fitness-for-duty evaluations.',
-    features: ['Fitness-for-Duty Evaluations', 'Preventive Care Programs', 'Immunization & Vaccine Management', 'Occupational Injury Management', 'Mental Health & Wellness Support', 'Pre-Deployment Health Screening'],
-    img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80'
-  },
+  { id: 'emergency', icon: <Activity size={32} />, title: 'Emergency Medical Support', desc: 'Rapid-response emergency medical care for high-risk operational environments. Our teams are trained to stabilize, treat, and manage critical patients in austere settings.', features: ['Advanced Cardiac Life Support (ACLS)', 'Trauma Stabilization & TCCC', 'Mass Casualty Incident Management', 'Critical Care Transport', 'Emergency Triage & Field Medicine', 'Rapid Deployment Response Teams'], img: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&q=80' },
+  { id: 'surgical', icon: <Zap size={32} />, title: 'Surgical & Trauma Support', desc: 'Complete operative capabilities from forward operating bases to established facilities. Damage-control surgery to elective procedures.', features: ['Damage Control Surgery', 'General & Orthopedic Surgery', 'Vascular & Thoracic Capabilities', 'ICU & Post-Operative Care', 'Anesthesia Services', 'Surgical Team Deployment'], img: 'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&q=80' },
+  { id: 'dental', icon: <Stethoscope size={32} />, title: 'Dental & Oral Surgery', desc: 'Founded by a Doctor of Dental Surgery, E-Medical Support excels in emergency dental care and oral surgery services in any operational setting.', features: ['Emergency Extraction & Pain Management', 'Oral & Maxillofacial Surgery', 'Dental Trauma Care', 'Infection Management', 'Dental Radiology & Diagnostics', 'Deployable Dental Clinics'], img: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80' },
+  { id: 'expeditionary', icon: <Globe size={32} />, title: 'Expeditionary & Austere Medicine', desc: 'Mobile medical units, forward operating support, and austere environment medicine – maintaining clinical standards regardless of environment.', features: ['Mobile Medical Units (MMU)', 'Forward Operating Base Medical Support', 'Environmental Medicine', 'Point-of-Care Diagnostics', 'Telemedicine Integration', 'Austere Surgical Capability'], img: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80' },
+  { id: 'diplomatic', icon: <Shield size={32} />, title: 'Diplomatic Mission Medical Support', desc: 'Comprehensive healthcare for embassies, consulates, and U.S. government personnel worldwide. Discreet, professional, and reliable.', features: ['Embassy & Consulate Medical Support', 'Government Personnel Healthcare', 'Medical Evacuation Planning', 'Health Surveillance Programs', 'Discretion & Confidentiality Protocols', 'Rapid Response for Mission Personnel'], img: 'https://images.unsplash.com/photo-1524813686514-a57563d77965?w=600&q=80' },
+  { id: 'occupational', icon: <Heart size={32} />, title: 'Occupational & Employee Health', desc: 'Keeping your workforce healthy, fit, and mission-ready. Preventive care, wellness initiatives, and fitness-for-duty evaluations.', features: ['Fitness-for-Duty Evaluations', 'Preventive Care Programs', 'Immunization & Vaccine Management', 'Occupational Injury Management', 'Mental Health & Wellness Support', 'Pre-Deployment Health Screening'], img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80' },
 ];
 
 export default function Services() {
@@ -95,9 +65,7 @@ export default function Services() {
       <style>{`
         .page-hero { position: relative; padding: 6rem 0 4rem; background: var(--navy); overflow: hidden; }
         .page-hero-bg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%), repeating-linear-gradient(45deg, rgba(201,168,76,0.03) 0, rgba(201,168,76,0.03) 1px, transparent 0, transparent 50%); background-size: auto, 20px 20px; }
-        .page-hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
         .page-title { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--white); letter-spacing: 0.06em; margin-bottom: 1rem; }
-        .page-subtitle { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 600px; line-height: 1.7; }
         .service-detail-card { background: var(--white); border: 1px solid rgba(0,0,0,0.06); border-left: 4px solid var(--gold); padding: 3rem; margin-bottom: 2rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; transition: box-shadow 0.3s; }
         .service-detail-card:hover { box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
         .service-detail-icon { width: 70px; height: 70px; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
