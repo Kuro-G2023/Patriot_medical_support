@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone, Mail, ChevronDown, Menu, X, Shield } from 'lucide-react';
 
@@ -12,9 +12,11 @@ const navLinks = [
       { label: 'Emergency Medical Support', path: '/services#emergency' },
       { label: 'Surgical & Trauma Support', path: '/services#surgical' },
       { label: 'Dental & Oral Surgery', path: '/services#dental' },
-      { label: 'Expeditionary Medicine', path: '/services#expeditionary' },
+      { label: 'Expeditionary & Austere Medicine', path: '/services#expeditionary' },
       { label: 'Diplomatic Mission Support', path: '/services#diplomatic' },
-      { label: 'Emergency Response Teams', path: '/services#ert' },
+      { label: 'Medical Logistics & Pharmacy', path: '/pharmacy' },
+      { label: 'Occupational Health', path: '/services#occupational' },
+      { label: 'Emergency Response Teams', path: '/operations' },
     ],
   },
   { label: 'Operations & Readiness', path: '/operations' },
@@ -28,7 +30,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
-  const dropdownRef = useRef(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -41,23 +42,13 @@ export default function Navbar() {
     setServicesOpen(false);
   }, [location]);
 
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setServicesOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
   return (
     <>
-      {/* Top bar */}
+      {/* Top Bar – exactly as in images */}
       <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-left">
-            <Shield size={13} />
+            <Shield size={14} />
             <span>Trusted by Diplomatic Missions & Government Partners</span>
           </div>
           <div className="topbar-right">
@@ -66,27 +57,29 @@ export default function Navbar() {
               <strong>24/7 Operations: +1 (704) 390-7380</strong>
             </a>
             <span className="divider">|</span>
-            <a href="mailto:operations@emedicalsupport.com" className="topbar-link">
+            <a href="mailto:operations@patriotmedsupport.com" className="topbar-link">
               <Mail size={13} />
-              operations@emedicalsupport.com
+              operations@patriotmedsupport.com
             </a>
+            <Link to="/contact" className="btn-request-top">Request Support</Link>
           </div>
         </div>
       </div>
 
-      {/* Main navbar */}
+      {/* Main Navbar */}
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container navbar-inner">
           <Link to="/" className="logo">
             <div className="logo-icon">
+              {/* Exact shield logo from images */}
               <svg viewBox="0 0 40 40" fill="none">
                 <path d="M20 2L36 10V20C36 29 20 38 20 38C20 38 4 29 4 20V10L20 2Z" fill="#112240" stroke="#c9a84c" strokeWidth="1.5" />
                 <path d="M17 13H23V17H27V23H23V27H17V23H13V17H17V13Z" fill="#c9a84c" />
               </svg>
             </div>
             <div className="logo-text">
-              <span className="logo-title">E-MEDICAL</span>
-              <span className="logo-sub">SUPPORT</span>
+              <span className="logo-title">PATRIOT</span>
+              <span className="logo-sub">MEDICAL SUPPORT</span>
               <span className="logo-tag">MISSION READY. ALWAYS.</span>
             </div>
           </Link>
@@ -95,7 +88,7 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <li key={link.path} className="nav-item">
                 {link.children ? (
-                  <div ref={dropdownRef} style={{ position: 'relative' }}>
+                  <div className="dropdown-wrapper">
                     <button
                       className={`nav-link ${location.pathname === '/services' ? 'active' : ''}`}
                       onClick={() => setServicesOpen(!servicesOpen)}
@@ -126,17 +119,13 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <Link to="/contact" className="btn-primary nav-cta">
-            Request Support
-          </Link>
-
           <button className="mobile-toggle" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile menu */}
+      {/* Mobile Menu */}
       {mobileOpen && (
         <div className="mobile-menu">
           {navLinks.map((link) =>
@@ -164,10 +153,9 @@ export default function Navbar() {
           background: var(--navy);
           border-bottom: 1px solid rgba(201,168,76,0.2);
           padding: 0.45rem 0;
-          font-family: var(--font-condensed);
+          font-family: var(--font-heading);
           font-size: 0.78rem;
           color: rgba(255,255,255,0.7);
-          letter-spacing: 0.05em;
         }
         .topbar-inner {
           display: flex;
@@ -192,13 +180,23 @@ export default function Navbar() {
           gap: 0.35rem;
           color: rgba(255,255,255,0.8);
           transition: color 0.2s;
+          text-decoration: none;
         }
-        .topbar-link:hover {
-          color: var(--gold);
+        .topbar-link:hover { color: var(--gold); }
+        .divider { color: rgba(255,255,255,0.2); }
+        .btn-request-top {
+          background: var(--gold);
+          color: var(--navy);
+          font-family: var(--font-heading);
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          padding: 0.35rem 0.9rem;
+          text-decoration: none;
+          transition: background 0.2s;
         }
-        .divider {
-          color: rgba(255,255,255,0.2);
-        }
+        .btn-request-top:hover { background: var(--gold-light); }
         .navbar {
           position: sticky;
           top: 0;
@@ -208,10 +206,9 @@ export default function Navbar() {
           transition: all 0.3s ease;
         }
         .navbar.scrolled {
-          background: rgba(17,34,64,0.97);
+          background: rgba(13,31,60,0.97);
           backdrop-filter: blur(20px);
           box-shadow: 0 4px 30px rgba(0,0,0,0.4);
-          border-bottom-color: var(--gold-dark);
         }
         .navbar-inner {
           display: flex;
@@ -224,25 +221,19 @@ export default function Navbar() {
           display: flex;
           align-items: center;
           gap: 0.75rem;
+          text-decoration: none;
           flex-shrink: 0;
         }
-        .logo-icon svg {
-          width: 44px;
-          height: 44px;
-        }
-        .logo-text {
-          display: flex;
-          flex-direction: column;
-          line-height: 1;
-        }
+        .logo-icon svg { width: 44px; height: 44px; }
+        .logo-text { display: flex; flex-direction: column; line-height: 1; }
         .logo-title {
-          font-family: var(--font-display);
+          font-family: var(--font-heading);
           font-size: 1.5rem;
           color: var(--white);
           letter-spacing: 0.08em;
         }
         .logo-sub {
-          font-family: var(--font-condensed);
+          font-family: var(--font-heading);
           font-size: 0.75rem;
           font-weight: 600;
           color: var(--gold);
@@ -264,14 +255,12 @@ export default function Navbar() {
           list-style: none;
           margin-left: auto;
         }
-        .nav-item {
-          position: relative;
-        }
+        .nav-item { position: relative; }
         .nav-link {
           display: flex;
           align-items: center;
           gap: 0.3rem;
-          font-family: var(--font-condensed);
+          font-family: var(--font-heading);
           font-size: 0.82rem;
           font-weight: 600;
           letter-spacing: 0.1em;
@@ -282,12 +271,9 @@ export default function Navbar() {
           border: none;
           cursor: pointer;
           transition: color 0.2s;
-          white-space: nowrap;
+          text-decoration: none;
         }
-        .nav-link:hover,
-        .nav-link.active {
-          color: var(--gold);
-        }
+        .nav-link:hover, .nav-link.active { color: var(--gold); }
         .nav-link.active::after {
           content: '';
           position: absolute;
@@ -306,12 +292,11 @@ export default function Navbar() {
           border-top: 2px solid var(--gold);
           list-style: none;
           min-width: 240px;
-          animation: fadeInUp 0.2s ease;
           z-index: 100;
         }
         .dropdown-link {
           display: block;
-          font-family: var(--font-condensed);
+          font-family: var(--font-heading);
           font-size: 0.8rem;
           font-weight: 500;
           letter-spacing: 0.06em;
@@ -320,17 +305,12 @@ export default function Navbar() {
           padding: 0.7rem 1.2rem;
           border-bottom: 1px solid rgba(255,255,255,0.05);
           transition: all 0.2s;
+          text-decoration: none;
         }
         .dropdown-link:hover {
           color: var(--gold);
           background: rgba(201,168,76,0.06);
           padding-left: 1.6rem;
-        }
-        .nav-cta {
-          margin-left: 1rem;
-          font-size: 0.78rem;
-          padding: 0.65rem 1.4rem;
-          white-space: nowrap;
         }
         .mobile-toggle {
           display: none;
@@ -353,38 +333,25 @@ export default function Navbar() {
           align-items: center;
           justify-content: center;
           gap: 0.5rem;
-          animation: fadeIn 0.25s ease;
-          overflow-y: auto;
           padding: 2rem;
         }
-        .mobile-link,
-        .mobile-sub-link {
-          font-family: var(--font-condensed);
+        .mobile-link, .mobile-sub-link {
+          font-family: var(--font-heading);
           font-size: 1.5rem;
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
           color: rgba(255,255,255,0.8);
           padding: 0.6rem 2rem;
-          transition: color 0.2s;
+          text-decoration: none;
         }
         .mobile-sub-link {
           font-size: 1rem;
-          padding: 0.3rem 2rem;
           color: var(--gold);
         }
-        .mobile-link:hover,
-        .mobile-sub-link:hover {
-          color: var(--gold);
-        }
-        .mobile-cta {
-          margin-top: 1.5rem;
-          font-size: 1rem;
-          padding: 1rem 2.5rem;
-        }
+        .mobile-cta { margin-top: 1.5rem; font-size: 1rem; padding: 1rem 2.5rem; text-decoration: none; }
         @media (max-width: 1100px) {
           .nav-links { display: none; }
-          .nav-cta { display: none; }
           .mobile-toggle { display: block; }
           .topbar-left { display: none; }
         }
