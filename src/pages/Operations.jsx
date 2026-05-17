@@ -22,7 +22,16 @@ export default function Operations() {
 
   return (
     <main>
-      <section className="page-hero"><div className="container page-hero-content"><div className="section-label">Always Ready</div><h1 className="page-title">OPERATIONS & READINESS</h1><p className="page-subtitle">24/7 global medical operations capability — rapid deployment, crisis response, and mission continuity anywhere in the world.</p></div></section>
+      <section className="page-hero">
+        <div className="container page-hero-content">
+          <div className="section-label">Always Ready</div>
+          <h1 className="page-title">OPERATIONS & READINESS</h1>
+          <p className="page-subtitle">24/7 global medical operations capability — rapid deployment, crisis response, and mission continuity anywhere in the world.</p>
+          <div style={{ marginTop: '2rem' }}>
+            <img src="/images/operations-readiness.jpg" alt="Operations and Readiness" style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', border: '1px solid rgba(201,168,76,0.3)' }} />
+          </div>
+        </div>
+      </section>
       <div style={{ background: 'var(--navy-mid)', borderBottom: '2px solid rgba(201,168,76,0.2)', padding: '2rem 0' }}>
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: '0', textAlign: 'center' }}>
           {[['< 2 HRS', 'Average Response'], ['100+', 'Countries Supported'], ['24/7', 'Operations Center'], ['500+', 'Medical Professionals'], ['100%', 'Mission Focused']].map(([v, l]) => (<div key={v} style={{ padding: '1rem', borderRight: '1px solid rgba(201,168,76,0.1)' }}><div style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', color: 'var(--gold)' }}>{v}</div><div style={{ fontFamily: 'var(--font-heading)', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>{l}</div></div>))}

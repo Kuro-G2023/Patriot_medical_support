@@ -34,10 +34,8 @@ export default function Contact() {
       return;
     }
     setErrors({});
-    // Simulate API call
     setTimeout(() => {
       setSubmitted(true);
-      // Reset form after 5 seconds (optional)
       setTimeout(() => setSubmitted(false), 5000);
     }, 500);
   };
@@ -57,6 +55,9 @@ export default function Contact() {
           <div className="section-label">Reach Us</div>
           <h1 className="page-title">CONTACT US</h1>
           <p className="page-subtitle">Our operations team is standing by 24/7 to support your medical readiness needs.</p>
+          <div style={{ marginTop: '2rem' }}>
+            <img src="/images/contact-us.jpg" alt="Contact Patriot Medical Support" style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', border: '1px solid rgba(201,168,76,0.3)' }} />
+          </div>
         </div>
       </section>
 

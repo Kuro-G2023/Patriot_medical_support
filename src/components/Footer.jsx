@@ -9,12 +9,7 @@ export default function Footer() {
         <div className="container footer-top-inner">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <div className="footer-logo-icon">
-                <svg viewBox="0 0 40 40" fill="none">
-                  <path d="M20 2L36 10V20C36 29 20 38 20 38C20 38 4 29 4 20V10L20 2Z" fill="#1a3a5c" stroke="#c9a84c" strokeWidth="1.5" />
-                  <path d="M17 13H23V17H27V23H23V27H17V23H13V17H17V13Z" fill="#c9a84c" />
-                </svg>
-              </div>
+              <img src="/images/patriot-logo.jpeg" alt="Patriot Medical Support Logo" style={{ height: '48px', width: 'auto', marginRight: '0.75rem' }} />
               <div>
                 <div className="footer-logo-title">PATRIOT MEDICAL SUPPORT</div>
                 <div className="footer-logo-tag">MISSION READY. ALWAYS.</div>
@@ -108,7 +103,6 @@ export default function Footer() {
           margin-bottom: 1.2rem;
           text-decoration: none;
         }
-        .footer-logo-icon svg { width: 42px; height: 42px; }
         .footer-logo-title {
           font-family: var(--font-heading);
           font-size: 1.1rem;

@@ -23,7 +23,6 @@ export default function Home() {
   }, []);
 
   const handleCapabilityDownload = () => {
-    // Simulate download – replace with actual PDF URL
     alert('Capability Statement would download here. Upload a PDF to public/ and update link.');
   };
 
@@ -50,14 +49,14 @@ export default function Home() {
           </div>
           <div className="hero-visual reveal">
             <div className="hero-card-stack">
-              <div className="hero-img-main"><img src="/images/military-helicopter.jpg" alt="Military medical helicopter" /></div>
-              <div className="hero-img-secondary"><img src="/images/military-medic.jpg" alt="Military medic" /></div>
+              <div className="hero-img-main"><img src="/images/mission-ready.jpg" alt="Mission ready medical support" /></div>
+              <div className="hero-img-secondary"><img src="/images/mission-ready.jpg" alt="Mission ready response" /></div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Trust Bar – unchanged, no interactive links needed */}
+      {/* Trust Bar */}
       <div className="trust-bar">
         <div className="container trust-inner">
           <div className="trust-item"><div className="trust-icon"><Globe size={24} /></div><div className="trust-text"><strong>GLOBAL REACH</strong><span>Supporting diplomatic missions in 100+ countries</span></div></div>
@@ -106,7 +105,7 @@ export default function Home() {
               <div className="stat-card"><div className="stat-value">&lt;2 HRS</div><div className="stat-label">Average Response</div></div>
               <div className="stat-card"><div className="stat-value">100%</div><div className="stat-label">Mission Focused</div></div>
             </div>
-            <div className="helicopter-visual"><img src="/images/emergency-helicopter.jpg" alt="Emergency response helicopter team" /></div>
+            <div className="helicopter-visual"><img src="/images/capabilities.JPG" alt="Capabilities" /></div>
           </div>
         </div>
       </section>
@@ -122,7 +121,7 @@ export default function Home() {
               <Link to="/about" className="btn-primary">ABOUT PATRIOT MEDICAL SUPPORT <ArrowRight size={14} /></Link>
             </div>
           </div>
-          <div className="mission-center"><img src="/images/us-flag.jpg" alt="American flag" /></div>
+          <div className="mission-center"><img src="/images/flag.JPG" alt="American flag" /></div>
           <div className="mission-right reveal">
             <div>
               <h3 className="cert-title">CERTIFICATIONS & COMPLIANCE</h3>
@@ -132,14 +131,19 @@ export default function Home() {
               <a href="#" className="cert-link">VIEW ALL CERTIFICATIONS <ArrowRight size={12} /></a>
             </div>
             <div className="patriot-commitment">
-              <div className="commitment-icon"><svg viewBox="0 0 80 80" width={48} height={48} fill="none"><path d="M40 4L74 18L74 42C74 60 57 73 40 78C23 73 6 60 6 42L6 18Z" fill="#1a3a6b" stroke="#c9a84c" strokeWidth="2"/><path d="M40 16L43.5 26L54 26L45.5 32.5L48.5 43L40 36.5L31.5 43L34.5 32.5L26 26L36.5 26Z" fill="none" stroke="#c9a84c" strokeWidth="1.5"/></svg></div>
-              <div className="commitment-text"><div>THE PATRIOT COMMITMENT</div><strong>HONOR. INTEGRITY. SERVICE. EXCELLENCE.</strong></div>
+              <div className="commitment-icon">
+                <img src="/images/patriot-logo.jpeg" alt="Patriot Medical Support Logo" style={{ width: '48px', height: 'auto' }} />
+              </div>
+              <div className="commitment-text">
+                <div>THE PATRIOT COMMITMENT</div>
+                <strong>HONOR. INTEGRITY. SERVICE. EXCELLENCE.</strong>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Strips with functional links */}
+      {/* Bottom Strips */}
       <div className="bottom-sections">
         <div className="container bottom-grid">
           <div className="bottom-card reveal">
@@ -178,8 +182,6 @@ export default function Home() {
       </div>
 
       <style>{`
-        /* All previous styles remain exactly as in your working version */
-        /* Ensure the media queries for responsiveness are kept */
         .hero {
           position: relative;
           min-height: 100vh;
@@ -191,7 +193,9 @@ export default function Home() {
         .hero-bg {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(13,31,60,0.85) 100%), url('/images/us-flag.jpg') center/cover;
+          background: linear-gradient(135deg, rgba(10,22,40,0.6) 0%, rgba(13,31,60,0.7) 100%), url('/images/mission-ready.jpg') center/cover;
+          background-size: cover;
+          background-position: center;
         }
         .hero-overlay {
           position: absolute;
