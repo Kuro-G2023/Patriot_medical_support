@@ -44,6 +44,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Trust Bar – unchanged */}
       <div className="trust-bar">
         <div className="container trust-inner">
           <div className="trust-item"><div className="trust-icon"><Globe size={24} /></div><div className="trust-text"><strong>GLOBAL REACH</strong><span>Supporting diplomatic missions in 100+ countries</span></div></div>
@@ -55,6 +56,7 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Core Services – unchanged */}
       <section className="services-section">
         <div className="container">
           <div className="section-header reveal"><div className="section-eyebrow">What We Offer</div><h2 className="section-title">Our Core Services</h2><div className="section-rule"><span></span></div></div>
@@ -71,6 +73,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Capabilities & Stats – unchanged */}
       <section className="capabilities-section">
         <div className="container capabilities-inner">
           <div className="reveal">
@@ -95,6 +98,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Mission + Certifications + American Flag (same as before) */}
       <div className="mission-wrapper">
         <div className="mission-section">
           <div className="mission-left reveal"><div className="mission-left-inner"><div className="mission-eyebrow">OUR MISSION</div><h2 className="mission-title">TO PROTECT LIVES &<br />ENABLE SUCCESS</h2><p className="mission-text">To deliver exceptional, compassionate, and mission-ready medical support to protect lives and enable operational success for our clients wherever the mission takes them.</p><Link to="/about" className="btn-primary">ABOUT PATRIOT MEDICAL SUPPORT <ArrowRight size={14} /></Link></div></div>
@@ -106,6 +110,7 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Bottom Strips – unchanged */}
       <div className="bottom-sections">
         <div className="container bottom-grid">
           <div className="bottom-card reveal"><h3>OPERATIONS & READINESS</h3><ul>{['Rapid Deployment Capability', '24/7 Operations Center', 'Mobile Medical Units', 'Medical Evacuation Support', 'Disaster Response', 'Infection Control & Safety'].map(i => <li key={i}><CheckCircle size={12} /> {i}</li>)}</ul><Link to="/operations" className="view-all">LEARN MORE <ArrowRight size={12} /></Link></div>
@@ -127,7 +132,7 @@ export default function Home() {
         .hero-bg {
           position: absolute;
           inset: 0;
-          background: linear-gradient(135deg, rgba(10,22,40,0.95) 0%, rgba(13,31,60,0.85) 100%), url('/images/military-helicopter.jpg') center/cover;
+          background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(13,31,60,0.85) 100%), url('/images/us-flag.jpg') center/cover;
         }
         .hero-overlay {
           position: absolute;
