@@ -159,3 +159,243 @@ body {
     padding: 0 16px;
   }
 }
+/* ============================================
+   COMPREHENSIVE MOBILE RESPONSIVENESS
+   ============================================ */
+
+/* Phones (portrait and landscape) */
+@media (max-width: 768px) {
+  /* Global container padding */
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+  .hero-content {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+    padding: 2rem 0 !important;
+    gap: 2rem !important;
+  }
+  .hero-text {
+    text-align: center;
+  }
+  .hero-title {
+    font-size: 2.2rem !important;
+    line-height: 1.2;
+  }
+  .title-accent {
+    font-size: 1.2rem !important;
+  }
+  .hero-desc {
+    max-width: 100% !important;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.95rem;
+  }
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-btns .btn-primary,
+  .hero-btns .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+  .hero-badges {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+  }
+  .hero-visual {
+    display: none; /* Hide stacked images on small phones, or you can show them with adjustments */
+  }
+
+  /* Trust Bar */
+  .trust-bar {
+    padding: 1.5rem 0;
+  }
+  .trust-inner {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem;
+  }
+  .trust-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  .trust-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .trust-text strong {
+    font-size: 0.75rem;
+  }
+  .trust-text span {
+    font-size: 0.65rem;
+  }
+
+  /* Services section */
+  .services-section {
+    padding: 3rem 0;
+  }
+  .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+  .service-card {
+    padding: 1.5rem;
+  }
+  .service-card h3 {
+    font-size: 1rem;
+  }
+
+  /* Capabilities section */
+  .capabilities-section {
+    padding: 3rem 0;
+  }
+  .capabilities-inner {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+  .capabilities-title {
+    font-size: 1.8rem !important;
+    text-align: center;
+  }
+  .capabilities-list {
+    gap: 0.5rem;
+  }
+  .cap-item {
+    font-size: 0.75rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .stat-card {
+    padding: 1rem;
+  }
+  .stat-value {
+    font-size: 1.8rem;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+  }
+
+  /* Mission section */
+  .mission-section {
+    grid-template-columns: 1fr !important;
+  }
+  .mission-left,
+  .mission-right {
+    padding: 2rem !important;
+  }
+  .mission-center {
+    height: 250px;
+  }
+  .mission-title {
+    font-size: 1.8rem;
+  }
+  .cert-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Bottom sections (Operations, Careers, News, Contact) */
+  .bottom-sections {
+    padding: 2rem 0;
+  }
+  .bottom-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem;
+  }
+  .bottom-card {
+    padding: 1.5rem;
+  }
+  .bottom-card h3 {
+    font-size: 1rem;
+  }
+
+  /* News page */
+  .news-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Contact page */
+  .contact-page {
+    padding: 3rem 0;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+  .contact-form {
+    padding: 1.5rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  /* Footer */
+  .footer-top {
+    padding: 2rem 0;
+  }
+  .footer-top-inner {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+  .footer-brand {
+    text-align: center;
+  }
+  .footer-logo {
+    justify-content: center;
+  }
+  .footer-social {
+    justify-content: center;
+  }
+  .footer-bottom-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  .footer-bottom-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Very small phones (<= 480px) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.8rem !important;
+  }
+  .title-accent {
+    font-size: 1rem !important;
+  }
+  .section-title {
+    font-size: 1.8rem;
+  }
+  .trust-inner {
+    gap: 0.8rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .stat-card {
+    padding: 0.75rem;
+  }
+  .btn-primary,
+  .btn-secondary {
+    font-size: 0.75rem;
+    padding: 10px 16px;
+  }
+}

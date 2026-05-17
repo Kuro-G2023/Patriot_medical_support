@@ -25,37 +25,37 @@ export default function Footer() {
               and support U.S. personnel, diplomatic missions, and partners worldwide.
             </p>
             <div className="footer-social">
-              <a href="#" className="social-link"><Linkedin size={16} /></a>
-              <a href="#" className="social-link"><Facebook size={16} /></a>
-              <a href="#" className="social-link"><Twitter size={16} /></a>
-              <a href="#" className="social-link"><Youtube size={16} /></a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="social-link"><Linkedin size={16} /></a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="social-link"><Facebook size={16} /></a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="social-link"><Twitter size={16} /></a>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="social-link"><Youtube size={16} /></a>
             </div>
           </div>
 
           <div className="footer-links-group">
             <h4>Quick Links</h4>
             <ul>
-              {['About Us', 'Services', 'Operations & Readiness', 'Pharmacy & Logistics', 'Careers', 'News', 'Contact'].map(l => (
-                <li key={l}><ChevronRight size={12} /><Link to={`/${l.toLowerCase().replace(/\s+/g, '-').replace('&', '')}`}>{l}</Link></li>
-              ))}
+              <li><ChevronRight size={12} /><Link to="/about">About Us</Link></li>
+              <li><ChevronRight size={12} /><Link to="/services">Services</Link></li>
+              <li><ChevronRight size={12} /><Link to="/operations">Operations & Readiness</Link></li>
+              <li><ChevronRight size={12} /><Link to="/pharmacy">Pharmacy & Logistics</Link></li>
+              <li><ChevronRight size={12} /><Link to="/careers">Careers</Link></li>
+              <li><ChevronRight size={12} /><Link to="/news">News</Link></li>
+              <li><ChevronRight size={12} /><Link to="/contact">Contact</Link></li>
             </ul>
           </div>
 
           <div className="footer-links-group">
             <h4>Our Services</h4>
             <ul>
-              {[
-                'Emergency Medical Support',
-                'Surgical & Trauma Support',
-                'Dental & Oral Surgery',
-                'Expeditionary Medicine',
-                'Diplomatic Mission Support',
-                'Medical Logistics & Pharmacy',
-                'Occupational Health',
-                'Emergency Response Teams',
-              ].map(l => (
-                <li key={l}><ChevronRight size={12} /><Link to="/services">{l}</Link></li>
-              ))}
+              <li><ChevronRight size={12} /><Link to="/services#emergency">Emergency Medical Support</Link></li>
+              <li><ChevronRight size={12} /><Link to="/services#surgical">Surgical & Trauma Support</Link></li>
+              <li><ChevronRight size={12} /><Link to="/services#dental">Dental & Oral Surgery</Link></li>
+              <li><ChevronRight size={12} /><Link to="/services#expeditionary">Expeditionary Medicine</Link></li>
+              <li><ChevronRight size={12} /><Link to="/services#diplomatic">Diplomatic Mission Support</Link></li>
+              <li><ChevronRight size={12} /><Link to="/pharmacy">Medical Logistics & Pharmacy</Link></li>
+              <li><ChevronRight size={12} /><Link to="/services#occupational">Occupational Health</Link></li>
+              <li><ChevronRight size={12} /><Link to="/operations">Emergency Response Teams</Link></li>
             </ul>
           </div>
 
@@ -77,10 +77,10 @@ export default function Footer() {
         <div className="container footer-bottom-inner">
           <p>© 2025 Patriot Medical Support, LLC. All Rights Reserved.</p>
           <div className="footer-bottom-links">
-            <Link to="#">Privacy Policy</Link>
-            <Link to="#">Terms of Use</Link>
-            <Link to="#">Site Map</Link>
-            <Link to="#">Employees Portal</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-of-use">Terms of Use</Link>
+            <Link to="/sitemap">Site Map</Link>
+            <Link to="/employees-portal">Employees Portal</Link>
           </div>
         </div>
       </div>

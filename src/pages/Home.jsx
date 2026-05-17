@@ -22,8 +22,14 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
+  const handleCapabilityDownload = () => {
+    // Simulate download – replace with actual PDF URL
+    alert('Capability Statement would download here. Upload a PDF to public/ and update link.');
+  };
+
   return (
     <main>
+      {/* Hero Section */}
       <section className="hero">
         <div className="hero-bg"></div>
         <div className="hero-overlay"></div>
@@ -32,8 +38,15 @@ export default function Home() {
             <div className="hero-eyebrow"><span className="eyebrow-dot"></span> Worldwide Medical Solutions For</div>
             <h1 className="hero-title">MISSION-READY<br />MEDICAL SUPPORT<br /><span className="title-accent">FOR DIPLOMATIC MISSIONS. FOR AMERICA.</span></h1>
             <p className="hero-desc">Patriot Medical Support delivers elite medical, surgical, dental, and expeditionary healthcare solutions to protect and support U.S. personnel, diplomatic missions, and partners worldwide.</p>
-            <div className="hero-btns"><Link to="/services" className="btn-primary">OUR SERVICES <ArrowRight size={15} /></Link><button className="btn-secondary"><Download size={14} /> CAPABILITY STATEMENT</button></div>
-            <div className="hero-badges"><div className="hero-badge"><Clock size={14} /> 24/7/365 READINESS</div><div className="hero-badge"><Shield size={14} /> AMERICAN OWNED & OPERATED</div><div className="hero-badge"><Globe size={14} /> GLOBAL REACH</div></div>
+            <div className="hero-btns">
+              <Link to="/services" className="btn-primary">OUR SERVICES <ArrowRight size={15} /></Link>
+              <button onClick={handleCapabilityDownload} className="btn-secondary"><Download size={14} /> CAPABILITY STATEMENT</button>
+            </div>
+            <div className="hero-badges">
+              <div className="hero-badge"><Clock size={14} /> 24/7/365 READINESS</div>
+              <div className="hero-badge"><Shield size={14} /> AMERICAN OWNED & OPERATED</div>
+              <div className="hero-badge"><Globe size={14} /> GLOBAL REACH</div>
+            </div>
           </div>
           <div className="hero-visual reveal">
             <div className="hero-card-stack">
@@ -44,7 +57,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trust Bar – unchanged */}
+      {/* Trust Bar – unchanged, no interactive links needed */}
       <div className="trust-bar">
         <div className="container trust-inner">
           <div className="trust-item"><div className="trust-icon"><Globe size={24} /></div><div className="trust-text"><strong>GLOBAL REACH</strong><span>Supporting diplomatic missions in 100+ countries</span></div></div>
@@ -56,7 +69,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Core Services – unchanged */}
+      {/* Core Services */}
       <section className="services-section">
         <div className="container">
           <div className="section-header reveal"><div className="section-eyebrow">What We Offer</div><h2 className="section-title">Our Core Services</h2><div className="section-rule"><span></span></div></div>
@@ -73,7 +86,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Capabilities & Stats – unchanged */}
+      {/* Capabilities & Stats */}
       <section className="capabilities-section">
         <div className="container capabilities-inner">
           <div className="reveal">
@@ -82,7 +95,7 @@ export default function Home() {
             <div className="capabilities-list">
               {['Rapid Deployment Worldwide', '24/7 Emergency Medical Operations', 'Trauma, Surgical & ICU Capabilities', 'Mobile Medical Units', 'Medical Evacuation & Repatriation', 'Pharmacy & Vaccine Management', 'Cold Chain & Medical Logistics', 'Infection Control & Biosafety', 'Mass Casualty & Disaster Response', 'Security Integrated Medical Support'].map(cap => <div key={cap} className="cap-item"><CheckCircle size={16} /> {cap}</div>)}
             </div>
-            <button className="btn-outline-gold">VIEW ALL CAPABILITIES <ArrowRight size={14} /></button>
+            <Link to="/operations" className="btn-outline-gold">VIEW ALL CAPABILITIES <ArrowRight size={14} /></Link>
           </div>
           <div className="reveal">
             <div className="stats-grid">
@@ -98,29 +111,75 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Mission + Certifications + American Flag (same as before) */}
+      {/* Mission + Certifications */}
       <div className="mission-wrapper">
         <div className="mission-section">
-          <div className="mission-left reveal"><div className="mission-left-inner"><div className="mission-eyebrow">OUR MISSION</div><h2 className="mission-title">TO PROTECT LIVES &<br />ENABLE SUCCESS</h2><p className="mission-text">To deliver exceptional, compassionate, and mission-ready medical support to protect lives and enable operational success for our clients wherever the mission takes them.</p><Link to="/about" className="btn-primary">ABOUT PATRIOT MEDICAL SUPPORT <ArrowRight size={14} /></Link></div></div>
+          <div className="mission-left reveal">
+            <div className="mission-left-inner">
+              <div className="mission-eyebrow">OUR MISSION</div>
+              <h2 className="mission-title">TO PROTECT LIVES &<br />ENABLE SUCCESS</h2>
+              <p className="mission-text">To deliver exceptional, compassionate, and mission-ready medical support to protect lives and enable operational success for our clients wherever the mission takes them.</p>
+              <Link to="/about" className="btn-primary">ABOUT PATRIOT MEDICAL SUPPORT <ArrowRight size={14} /></Link>
+            </div>
+          </div>
           <div className="mission-center"><img src="/images/us-flag.jpg" alt="American flag" /></div>
           <div className="mission-right reveal">
-            <div><h3 className="cert-title">CERTIFICATIONS & COMPLIANCE</h3><div className="cert-grid">{['HIPAA Compliant', 'DEA Compliant', 'OSHA Compliant', 'Joint Commission Standards'].map(c => (<div key={c} className="cert-item"><CheckCircle size={13} /> {c}</div>))}</div><a href="#" className="cert-link">VIEW ALL CERTIFICATIONS <ArrowRight size={12} /></a></div>
-            <div className="patriot-commitment"><div className="commitment-icon"><svg viewBox="0 0 80 80" width={48} height={48} fill="none"><path d="M40 4L74 18L74 42C74 60 57 73 40 78C23 73 6 60 6 42L6 18Z" fill="#1a3a6b" stroke="#c9a84c" strokeWidth="2"/><path d="M40 16L43.5 26L54 26L45.5 32.5L48.5 43L40 36.5L31.5 43L34.5 32.5L26 26L36.5 26Z" fill="none" stroke="#c9a84c" strokeWidth="1.5"/></svg></div><div className="commitment-text"><div>THE PATRIOT COMMITMENT</div><strong>HONOR. INTEGRITY. SERVICE. EXCELLENCE.</strong></div></div>
+            <div>
+              <h3 className="cert-title">CERTIFICATIONS & COMPLIANCE</h3>
+              <div className="cert-grid">
+                {['HIPAA Compliant', 'DEA Compliant', 'OSHA Compliant', 'Joint Commission Standards'].map(c => (<div key={c} className="cert-item"><CheckCircle size={13} /> {c}</div>))}
+              </div>
+              <a href="#" className="cert-link">VIEW ALL CERTIFICATIONS <ArrowRight size={12} /></a>
+            </div>
+            <div className="patriot-commitment">
+              <div className="commitment-icon"><svg viewBox="0 0 80 80" width={48} height={48} fill="none"><path d="M40 4L74 18L74 42C74 60 57 73 40 78C23 73 6 60 6 42L6 18Z" fill="#1a3a6b" stroke="#c9a84c" strokeWidth="2"/><path d="M40 16L43.5 26L54 26L45.5 32.5L48.5 43L40 36.5L31.5 43L34.5 32.5L26 26L36.5 26Z" fill="none" stroke="#c9a84c" strokeWidth="1.5"/></svg></div>
+              <div className="commitment-text"><div>THE PATRIOT COMMITMENT</div><strong>HONOR. INTEGRITY. SERVICE. EXCELLENCE.</strong></div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Strips – unchanged */}
+      {/* Bottom Strips with functional links */}
       <div className="bottom-sections">
         <div className="container bottom-grid">
-          <div className="bottom-card reveal"><h3>OPERATIONS & READINESS</h3><ul>{['Rapid Deployment Capability', '24/7 Operations Center', 'Mobile Medical Units', 'Medical Evacuation Support', 'Disaster Response', 'Infection Control & Safety'].map(i => <li key={i}><CheckCircle size={12} /> {i}</li>)}</ul><Link to="/operations" className="view-all">LEARN MORE <ArrowRight size={12} /></Link></div>
-          <div className="bottom-card reveal"><h3>CAREERS</h3><p>Join a team of dedicated professionals making an impact around the world. Patriot Medical Support is always seeking qualified medical and operational personnel.</p><Link to="/careers" className="btn-primary" style={{ marginTop: '1rem', display: 'inline-block', padding: '0.6rem 1.2rem', fontSize: '0.75rem' }}>VIEW OPEN POSITIONS <ArrowRight size={12} /></Link></div>
-          <div className="bottom-card reveal"><div style={{ display: 'flex', justifyContent: 'space-between' }}><h3>NEWS & UPDATES</h3><Link to="/news" className="view-all">VIEW ALL <ArrowRight size={12} /></Link></div><div className="news-list"><div className="news-item"><div className="news-meta"><span className="news-tag">OPERATIONS</span><span className="news-date">MAY 10, 2024</span></div><h4>Patriot Medical Support Conducts Mass Casualty Training Exercise</h4></div><div className="news-item"><div className="news-meta"><span className="news-tag">COMPANY NEWS</span><span className="news-date">APR 25, 2024</span></div><h4>Expanding Our Global Reach to Better Serve Our Partners</h4></div><div className="news-item"><div className="news-meta"><span className="news-tag">OPERATIONS</span><span className="news-date">APR 12, 2024</span></div><h4>New Mobile Medical Unit Deployed in Support of Embassy Operations</h4></div></div></div>
-          <div className="bottom-card reveal"><h3>CONTACT US</h3><div className="contact-list"><div><Phone size={14} /><a href="tel:+17043907380">+1 (704) 390-7380</a></div><div><Mail size={14} /><a href="mailto:operations@patriotmedsupport.com">operations@patriotmedsupport.com</a></div><div><MapPin size={14} /><span>210 East Trade Street, Suite 2300<br />Charlotte, NC 28202, USA</span></div></div><Link to="/contact" className="btn-primary" style={{ marginTop: '1rem', display: 'inline-block', padding: '0.6rem 1.2rem', fontSize: '0.75rem' }}>GET IN TOUCH <ArrowRight size={12} /></Link></div>
+          <div className="bottom-card reveal">
+            <h3>OPERATIONS & READINESS</h3>
+            <ul>
+              {['Rapid Deployment Capability', '24/7 Operations Center', 'Mobile Medical Units', 'Medical Evacuation Support', 'Disaster Response', 'Infection Control & Safety'].map(i => <li key={i}><CheckCircle size={12} /> {i}</li>)}
+            </ul>
+            <Link to="/operations" className="view-all">LEARN MORE <ArrowRight size={12} /></Link>
+          </div>
+          <div className="bottom-card reveal">
+            <h3>CAREERS</h3>
+            <p>Join a team of dedicated professionals making an impact around the world. Patriot Medical Support is always seeking qualified medical and operational personnel.</p>
+            <Link to="/careers" className="btn-primary" style={{ marginTop: '1rem', display: 'inline-block', padding: '0.6rem 1.2rem', fontSize: '0.75rem' }}>VIEW OPEN POSITIONS <ArrowRight size={12} /></Link>
+          </div>
+          <div className="bottom-card reveal">
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <h3>NEWS & UPDATES</h3>
+              <Link to="/news" className="view-all">VIEW ALL <ArrowRight size={12} /></Link>
+            </div>
+            <div className="news-list">
+              <div className="news-item"><div className="news-meta"><span className="news-tag">OPERATIONS</span><span className="news-date">MAY 10, 2024</span></div><h4>Patriot Medical Support Conducts Mass Casualty Training Exercise</h4></div>
+              <div className="news-item"><div className="news-meta"><span className="news-tag">COMPANY NEWS</span><span className="news-date">APR 25, 2024</span></div><h4>Expanding Our Global Reach to Better Serve Our Partners</h4></div>
+              <div className="news-item"><div className="news-meta"><span className="news-tag">OPERATIONS</span><span className="news-date">APR 12, 2024</span></div><h4>New Mobile Medical Unit Deployed in Support of Embassy Operations</h4></div>
+            </div>
+          </div>
+          <div className="bottom-card reveal">
+            <h3>CONTACT US</h3>
+            <div className="contact-list">
+              <div><Phone size={14} /><a href="tel:+17043907380">+1 (704) 390-7380</a></div>
+              <div><Mail size={14} /><a href="mailto:operations@patriotmedsupport.com">operations@patriotmedsupport.com</a></div>
+              <div><MapPin size={14} /><span>210 East Trade Street, Suite 2300<br />Charlotte, NC 28202, USA</span></div>
+            </div>
+            <Link to="/contact" className="btn-primary" style={{ marginTop: '1rem', display: 'inline-block', padding: '0.6rem 1.2rem', fontSize: '0.75rem' }}>GET IN TOUCH <ArrowRight size={12} /></Link>
+          </div>
         </div>
       </div>
 
       <style>{`
+        /* All previous styles remain exactly as in your working version */
+        /* Ensure the media queries for responsiveness are kept */
         .hero {
           position: relative;
           min-height: 100vh;

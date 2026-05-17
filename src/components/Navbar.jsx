@@ -31,12 +31,14 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const location = useLocation();
 
+  // Handle scroll effect
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handler);
     return () => window.removeEventListener('scroll', handler);
   }, []);
 
+  // Close mobile menu and services dropdown on route change
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
@@ -44,7 +46,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Bar – exactly as in images */}
+      {/* ---------- TOP BAR ---------- */}
       <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-left">
@@ -66,12 +68,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Navbar */}
+      {/* ---------- MAIN NAVBAR ---------- */}
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container navbar-inner">
           <Link to="/" className="logo">
             <div className="logo-icon">
-              {/* Exact shield logo from images */}
               <svg viewBox="0 0 40 40" fill="none">
                 <path d="M20 2L36 10V20C36 29 20 38 20 38C20 38 4 29 4 20V10L20 2Z" fill="#112240" stroke="#c9a84c" strokeWidth="1.5" />
                 <path d="M17 13H23V17H27V23H23V27H17V23H13V17H17V13Z" fill="#c9a84c" />
@@ -84,6 +85,7 @@ export default function Navbar() {
             </div>
           </Link>
 
+          {/* Desktop navigation */}
           <ul className="nav-links">
             {navLinks.map((link) => (
               <li key={link.path} className="nav-item">
@@ -119,13 +121,14 @@ export default function Navbar() {
             ))}
           </ul>
 
+          {/* Hamburger button (mobile) */}
           <button className="mobile-toggle" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* ---------- MOBILE MENU (full screen) ---------- */}
       {mobileOpen && (
         <div className="mobile-menu">
           {navLinks.map((link) =>
@@ -148,7 +151,9 @@ export default function Navbar() {
         </div>
       )}
 
+      {/* ---------- ALL STYLES (INCLUDING MOBILE) ---------- */}
       <style>{`
+        /* ----- Top Bar ----- */
         .topbar {
           background: var(--navy);
           border-bottom: 1px solid rgba(201,168,76,0.2);
@@ -197,6 +202,8 @@ export default function Navbar() {
           transition: background 0.2s;
         }
         .btn-request-top:hover { background: var(--gold-light); }
+
+        /* ----- Main Navbar ----- */
         .navbar {
           position: sticky;
           top: 0;
@@ -248,6 +255,8 @@ export default function Navbar() {
           text-transform: uppercase;
           margin-top: 3px;
         }
+
+        /* Desktop navigation links */
         .nav-links {
           display: flex;
           align-items: center;
@@ -312,6 +321,8 @@ export default function Navbar() {
           background: rgba(201,168,76,0.06);
           padding-left: 1.6rem;
         }
+
+        /* Hamburger button (hidden on desktop) */
         .mobile-toggle {
           display: none;
           background: none;
@@ -320,6 +331,8 @@ export default function Navbar() {
           cursor: pointer;
           margin-left: auto;
         }
+
+        /* Full‑screen mobile menu */
         .mobile-menu {
           position: fixed;
           top: 0;
@@ -333,7 +346,8 @@ export default function Navbar() {
           align-items: center;
           justify-content: center;
           gap: 0.5rem;
-          padding: 2rem;
+          overflow-y: auto;
+          padding: 2rem 1rem;
         }
         .mobile-link, .mobile-sub-link {
           font-family: var(--font-heading);
@@ -344,12 +358,21 @@ export default function Navbar() {
           color: rgba(255,255,255,0.8);
           padding: 0.6rem 2rem;
           text-decoration: none;
+          text-align: center;
         }
         .mobile-sub-link {
           font-size: 1rem;
           color: var(--gold);
         }
-        .mobile-cta { margin-top: 1.5rem; font-size: 1rem; padding: 1rem 2.5rem; text-decoration: none; }
+        .mobile-cta {
+          margin-top: 1.5rem;
+          font-size: 1rem;
+          padding: 1rem 2.5rem;
+          text-decoration: none;
+          display: inline-block;
+        }
+
+        /* ----- RESPONSIVE BREAKPOINTS ----- */
         @media (max-width: 1100px) {
           .nav-links { display: none; }
           .mobile-toggle { display: block; }
@@ -358,6 +381,8 @@ export default function Navbar() {
         @media (max-width: 600px) {
           .topbar-right { gap: 0.5rem; }
           .topbar-link strong { display: none; }
+          .mobile-link { font-size: 1.2rem; padding: 0.4rem 1rem; }
+          .mobile-sub-link { font-size: 0.9rem; }
         }
       `}</style>
     </>
